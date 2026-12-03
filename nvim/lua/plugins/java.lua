@@ -1,3 +1,30 @@
+-- Registers every Homebrew JDK as a jdtls runtime (JavaSE-<major>), so a
+-- project gets the JDK its toolchain asks for. A hardcoded path to a JDK that
+-- Gradle had downloaded into ~/.gradle/jdks went stale once that cache was
+-- cleared, and jdtls then failed requests such as references. The version is
+-- read from each JDK's `release` file, so brew upgrades need no edit here. The
+-- default runtime is the JDK whose `java` comes first in PATH (see .zshrc).
+local function jdk_runtimes()
+  local runtimes, seen = {}, {}
+  local java = vim.fn.exepath("java")
+  local default_home = java ~= "" and vim.fn.fnamemodify(vim.fn.resolve(java), ":h:h") or nil
+  local prefix = vim.env.HOMEBREW_PREFIX or "/opt/homebrew"
+  for _, opt in ipairs(vim.fn.glob(prefix .. "/opt/openjdk*", false, true)) do
+    local home = vim.fn.resolve(opt .. "/libexec/openjdk.jdk/Contents/Home")
+    local f = io.open(home .. "/release")
+    if f then
+      local major = f:read("*a"):match('JAVA_VERSION="(%d+)')
+      f:close()
+      -- `openjdk` and `openjdk@<latest>` link to the same JDK.
+      if major and not seen[major] then
+        seen[major] = true
+        table.insert(runtimes, { name = "JavaSE-" .. major, path = home, default = home == default_home })
+      end
+    end
+  end
+  return runtimes
+end
+
 return {
   {
     "mfussenegger/nvim-jdtls",
@@ -5,12 +32,7 @@ return {
       settings = {
         java = {
           configuration = {
-            runtimes = {
-              {
-                name = "JavaSE-26",
-                path = vim.fn.expand("~/.gradle/jdks/eclipse_adoptium-26-aarch64-os_x.2/jdk-26.0.1+8/Contents/Home"),
-              },
-            },
+            runtimes = jdk_runtimes(),
           },
           -- jdtls defaults both of these to false server-side and returns an
           -- empty result for every textDocument/signatureHelp request until
