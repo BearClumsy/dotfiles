@@ -2,6 +2,8 @@ return {
   {
     "MeanderingProgrammer/render-markdown.nvim",
     ft = { "markdown" },
-    opts = {},
+    opts = {
+      html = { comment = { conceal = false } },
+    },
   },
 }
