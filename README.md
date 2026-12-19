@@ -37,6 +37,7 @@ Personal macOS dotfiles managed with [GNU Stow](https://www.gnu.org/software/sto
 | `ghostty` | `~/.config/ghostty` | Ghostty terminal config + Oh My Zsh |
 | `yazi` | `~/.config/yazi` | Yazi file manager config |
 | `thefuck` | `~/.config/thefuck` | Thefuck settings |
+| `aerospace` | `~/.config/aerospace` | AeroSpace tiling window manager config |
 | `zsh` | `~/.zshrc`, `~/.zshenv`, `~/.zprofile` | Zsh config |
 | `p10k` | `~/.p10k.zsh` | Powerlevel10k prompt config |
 | `idea` | `~/.ideavimrc` | IdeaVim config for JetBrains IDEs |
@@ -69,6 +70,7 @@ bash ~/.dotfiles/setup.sh
 - Creates all symlinks via stow
 - Installs Oh My Zsh, Powerlevel10k, zsh-autosuggestions
 - Installs TPM (Tmux Plugin Manager)
+- Optionally installs AeroSpace (asks first)
 
 ### 4. Install tmux plugins
 
@@ -100,7 +102,7 @@ export EDITOR="nvim"
 
 [GNU Stow](https://www.gnu.org/software/stow/) creates symlinks from `~/.dotfiles/` into their expected locations. Configuration lives in `.stowrc`:
 
-- Packages `ghostty`, `nvim`, `thefuck`, `tmux` → symlinked into `~/.config/`
+- Packages `aerospace`, `ghostty`, `nvim`, `thefuck`, `tmux` → symlinked into `~/.config/`
 - Packages `zsh`, `p10k`, `idea` → symlinked into `~/` (run via `setup.sh`)
 
 ### Tmux auto theme switching

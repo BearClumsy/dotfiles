@@ -48,6 +48,18 @@ else
   echo "Skipping VS Code setup."
 fi
 
+if [ -d "/Applications/AeroSpace.app" ]; then
+  echo "AeroSpace already installed, skipping."
+else
+  read -r -p "Do you want to install the AeroSpace tiling manager? [y/N] " reply
+  if [[ "$reply" =~ ^[Yy]$ ]]; then
+    echo "Installing AeroSpace..."
+    brew install --cask nikitabobko/tap/aerospace
+  else
+    echo "Skipping AeroSpace setup."
+  fi
+fi
+
 # --- 3. Install brew packages ---
 echo "Installing brew packages..."
 brew tap cormacrelf/tap
@@ -130,3 +142,6 @@ echo ""
 echo "✓ Done! Next steps:"
 echo "  1. Restart Ghostty"
 echo "  2. Inside tmux press Ctrl+A then I to install tmux plugins"
+if [ -d "/Applications/AeroSpace.app" ]; then
+  echo "  3. Open AeroSpace once and grant it Accessibility permission"
+fi
