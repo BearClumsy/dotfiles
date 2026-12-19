@@ -80,6 +80,16 @@ gaps.outer.bottom =     0
 gaps.outer.top =        0
 gaps.outer.right =      0
 
+# Keep overlay windows floating instead of tiling them
+# - ai-assistant: the whole app, its overlays have no titles of their own to match on
+# - Bazecor: only the Layer Lens overlay (titled "Dygma Lens"), the main window is tiled
+# Find bundle IDs with: aerospace list-apps
+# See: https://nikitabobko.github.io/AeroSpace/guide#on-window-detected-callback
+on-window-detected = [
+    { if = 'test %{app-bundle-id} = com.ai-assistant.app', run = 'layout floating' },
+    { if = 'test %{app-bundle-id} = com.dygmalab.bazecor && test %{window-title} = "Dygma Lens"', run = 'layout floating' },
+]
+
 # 'main' binding mode declaration
 # See: https://nikitabobko.github.io/AeroSpace/guide#binding-modes
 # 'main' binding mode must be always presented
