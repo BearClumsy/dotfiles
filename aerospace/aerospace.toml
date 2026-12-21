@@ -80,14 +80,23 @@ gaps.outer.bottom =     0
 gaps.outer.top =        0
 gaps.outer.right =      0
 
-# Keep overlay windows floating instead of tiling them
+# Keep popup, settings and utility windows floating instead of tiling them
+# AeroSpace already floats most dialogs (windows without a fullscreen button), these rules cover the rest
 # - ai-assistant: the whole app, its overlays have no titles of their own to match on
 # - Bazecor: only the Layer Lens overlay (titled "Dygma Lens"), the main window is tiled
-# Find bundle IDs with: aerospace list-apps
+# - macOS tools and third-party utilities: the whole app
+# - Popup titles: any app, matched exactly so "Settings - Google Chrome" is still tiled
+# '~=' is a case insensitive regex. Titles that are set after the window opens can be missed:
+# match the app instead, or toggle by hand with alt-shift-semicolon, then f
+# Find bundle IDs and titles with:
+#   aerospace list-windows --all --format '%{app-bundle-id} | %{window-title} | %{window-layout}'
 # See: https://nikitabobko.github.io/AeroSpace/guide#on-window-detected-callback
 on-window-detected = [
     { if = 'test %{app-bundle-id} = com.ai-assistant.app', run = 'layout floating' },
     { if = 'test %{app-bundle-id} = com.dygmalab.bazecor && test %{window-title} = "Dygma Lens"', run = 'layout floating' },
+    { if = 'test %{app-bundle-id} ~= "^com\.apple\.(finder|systempreferences|calculator|archiveutility|SystemProfiler|DigitalColorMeter|audio\.AudioMIDISetup|DiskUtility|Passwords)$"', run = 'layout floating' },
+    { if = 'test %{app-bundle-id} ~= "^(in\.sinew\.Enpass-Desktop|com\.surfshark\.vpnclient\.macos|com\.logi\.optionsplus|com\.jetbrains\.toolbox|com\.microsoft\.OneDrive-mac|com\.m5stack\.m5burner|llc\.turing\.CrystalFetch)$"', run = 'layout floating' },
+    { if = 'test %{window-title} ~= "^(Settings|Preferences|Options|About|Open|Save|Save As|Print|Import|Export|Picture.in.Picture)$"', run = 'layout floating' },
 ]
 
 # 'main' binding mode declaration
