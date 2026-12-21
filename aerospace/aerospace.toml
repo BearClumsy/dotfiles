@@ -27,7 +27,9 @@ enable-normalization-opposite-orientation-for-nested-containers = true
 accordion-padding = 30
 
 # Possible values: tiles|accordion
-default-root-container-layout = 'tiles'
+# 'accordion' stacks windows on top of each other instead of splitting the screen
+# Per workspace: alt-slash switches to tiles, alt-comma back to accordion
+default-root-container-layout = 'accordion'
 
 # Possible values: horizontal|vertical|auto
 # 'auto' means: wide monitor (anything wider than high) gets horizontal orientation,
@@ -133,10 +135,11 @@ on-window-detected = [
     alt-comma = 'layout accordion horizontal vertical'
 
     # See: https://nikitabobko.github.io/AeroSpace/commands#focus
-    alt-h = 'focus left'
-    alt-j = 'focus down'
-    alt-k = 'focus up'
-    alt-l = 'focus right'
+    # '--wrap-around' cycles through the accordion instead of stopping at the last window
+    alt-h = 'focus --wrap-around left'
+    alt-j = 'focus --wrap-around down'
+    alt-k = 'focus --wrap-around up'
+    alt-l = 'focus --wrap-around right'
 
     # See: https://nikitabobko.github.io/AeroSpace/commands#move
     alt-shift-h = 'move left'
