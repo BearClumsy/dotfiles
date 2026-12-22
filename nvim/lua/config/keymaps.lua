@@ -81,6 +81,9 @@ if vim.fn.executable("lazygit") == 1 then
       cwd = cwd,
       env = { LAZYGIT_NEW_DIR_FILE = new_dir_file },
       win = {
+        -- Snacks passes an explicit "none" when unset, bypassing `vim.o.winborder`;
+        -- `true` makes it resolve through that option (rounded).
+        border = true,
         on_close = function()
           local ok, lines = pcall(vim.fn.readfile, new_dir_file)
           vim.fn.delete(new_dir_file)
