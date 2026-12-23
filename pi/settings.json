@@ -1,7 +1,7 @@
 {
-  "lastChangelogVersion": "1.7.0",
-  "defaultProvider": "ollama_local",
-  "defaultModel": "qwen3.5:9b",
+  "lastChangelogVersion": "1.11.0",
+  "defaultProvider": "openai-codex",
+  "defaultModel": "gpt-5.6-luna",
   "packages": [
     "../../.local/pipx/venvs/graphifyy/lib/python3.14/site-packages/graphify/pi",
     "../../.local/share/uv/tools/graphifyy/lib/python3.15/site-packages/graphify/pi"
